@@ -1,0 +1,48 @@
+     1 00000000                                 [FORMAT "WCOFF"]
+     2 00000000                                 [INSTRSET "i486p"]
+     3 00000000                                 [OPTIMIZE 1]
+     4 00000000                                 [OPTION 1]
+     5 00000000                                 [BITS 32]
+     6 00000000                                 	EXTERN	__alloca
+     7 00000000                                 	EXTERN	_api_openwin
+     8 00000000                                 	EXTERN	_api_putstrwin
+     9 00000000                                 	EXTERN	_api_getkey
+    10 00000000                                 	EXTERN	_api_end
+    11 00000000                                 [FILE "version.c"]
+    12                                          [SECTION .data]
+    13 00000000                                 LC0:
+    14 00000000 56 65 72 73 69 6F 6E 20 49 6E   	DB	"Version Info",0x00
+       0000000A 66 6F 00 
+    15 0000000D                                 LC1:
+    16 0000000D 4C 65 6F 6E 4F 53 20 32 00      	DB	"LeonOS 2",0x00
+    17                                          [SECTION .text]
+    18 00000000                                 	GLOBAL	_HariMain
+    19 00000000                                 _HariMain:
+    20 00000000 55                              	PUSH	EBP
+    21 00000001 B8 00002620                     	MOV	EAX,9760
+    22 00000006 89 E5                           	MOV	EBP,ESP
+    23 00000008 E8 [00000000]                   	CALL	__alloca
+    24 0000000D 68 [00000000]                   	PUSH	LC0
+    25 00000012 6A FF                           	PUSH	-1
+    26 00000014 8D 85 FFFFD9E0                  	LEA	EAX,DWORD [-9760+EBP]
+    27 0000001A 6A 41                           	PUSH	65
+    28 0000001C 68 00000096                     	PUSH	150
+    29 00000021 50                              	PUSH	EAX
+    30 00000022 E8 [00000000]                   	CALL	_api_openwin
+    31 00000027 68 [0000000D]                   	PUSH	LC1
+    32 0000002C 6A 0C                           	PUSH	12
+    33 0000002E 6A 00                           	PUSH	0
+    34 00000030 6A 1C                           	PUSH	28
+    35 00000032 6A 1C                           	PUSH	28
+    36 00000034 50                              	PUSH	EAX
+    37 00000035 E8 [00000000]                   	CALL	_api_putstrwin
+    38 0000003A 83 C4 2C                        	ADD	ESP,44
+    39 0000003D                                 L2:
+    40 0000003D 6A 01                           	PUSH	1
+    41 0000003F E8 [00000000]                   	CALL	_api_getkey
+    42 00000044 5A                              	POP	EDX
+    43 00000045 83 F8 0A                        	CMP	EAX,10
+    44 00000048 75 F3                           	JNE	L2
+    45 0000004A E8 [00000000]                   	CALL	_api_end
+    46 0000004F C9                              	LEAVE
+    47 00000050 C3                              	RET

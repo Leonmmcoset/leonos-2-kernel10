@@ -1,0 +1,231 @@
+     1 00000000                                 [FORMAT "WCOFF"]
+     2 00000000                                 [INSTRSET "i486p"]
+     3 00000000                                 [OPTIMIZE 1]
+     4 00000000                                 [OPTION 1]
+     5 00000000                                 [BITS 32]
+     6 00000000                                 	EXTERN	__alloca
+     7 00000000                                 	EXTERN	_api_openwin
+     8 00000000                                 	EXTERN	_api_boxfilwin
+     9 00000000                                 	EXTERN	_api_putstrwin
+    10 00000000                                 	EXTERN	_api_fopen
+    11 00000000                                 	EXTERN	_api_getkey
+    12 00000000                                 	EXTERN	_api_end
+    13 00000000                                 	EXTERN	_api_fsize
+    14 00000000                                 	EXTERN	_api_fclose
+    15 00000000                                 [FILE "files.c"]
+    16                                          [SECTION .data]
+    17 00000000                                 LC2:
+    18 00000000 48 41 52 49 42 4F 54 45 2E 49   	DB	"HARIBOTE.IM1",0x00
+       0000000A 4D 31 00 
+    19 0000000D                                 LC3:
+    20 0000000D 48 41 52 49 42 4F 54 45 2E 49   	DB	"HARIBOTE.IM2",0x00
+       00000017 4D 32 00 
+    21 0000001A                                 LC4:
+    22 0000001A 4D 41 4B 45 46 49 4C 45 00      	DB	"MAKEFILE",0x00
+    23 00000023                                 LC5:
+    24 00000023 46 49 4C 45 53 2E 45 58 45 00   	DB	"FILES.EXE",0x00
+    25 0000002D                                 LC6:
+    26 0000002D 4F 53 41 53 4B 2E 44 4F 43 00   	DB	"OSASK.DOC",0x00
+    27 00000037                                 LC7:
+    28 00000037 52 45 41 44 4D 45 2E 54 58 54   	DB	"README.TXT",0x00
+       00000041 00 
+    29 00000042 00 00                           	ALIGNB	4
+    30 00000044                                 LC8:
+    31 00000044 [00000000]                      	DD	LC2
+    32 00000048 [0000000D]                      	DD	LC3
+    33 0000004C [0000001A]                      	DD	LC4
+    34 00000050 [00000023]                      	DD	LC5
+    35 00000054 [0000002D]                      	DD	LC6
+    36 00000058 [00000037]                      	DD	LC7
+    37 0000005C                                 LC0:
+    38 0000005C 46 69 6C 65 73 20 42 72 6F 77   	DB	"Files Browser",0x00
+       00000066 73 65 72 00 
+    39 0000006A                                 LC1:
+    40 0000006A 46 69 6C 65 73 20 69 6E 20 72   	DB	"Files in root directory:",0x00
+       00000074 6F 6F 74 20 64 69 72 65 63 74 
+       0000007E 6F 72 79 3A 00 
+    41 00000083                                 LC10:
+    42 00000083 50 72 65 73 73 20 45 6E 74 65   	DB	"Press Enter to exit",0x00
+       0000008D 72 20 74 6F 20 65 78 69 74 00 
+    43 00000097                                 LC9:
+    44 00000097 4E 6F 20 66 69 6C 65 73 20 66   	DB	"No files found!",0x00
+       000000A1 6F 75 6E 64 21 00 
+    45                                          [SECTION .text]
+    46 00000000                                 	GLOBAL	_HariMain
+    47 00000000                                 _HariMain:
+    48 00000000 55                              	PUSH	EBP
+    49 00000001 B8 0000BBDC                     	MOV	EAX,48092
+    50 00000006 89 E5                           	MOV	EBP,ESP
+    51 00000008 57                              	PUSH	EDI
+    52 00000009 56                              	PUSH	ESI
+    53 0000000A BE [00000044]                   	MOV	ESI,LC8
+    54 0000000F 53                              	PUSH	EBX
+    55 00000010 8D BD FFFF4454                  	LEA	EDI,DWORD [-48044+EBP]
+    56 00000016 E8 [00000000]                   	CALL	__alloca
+    57 0000001B 8D 85 FFFF4474                  	LEA	EAX,DWORD [-48012+EBP]
+    58 00000021 68 [0000005C]                   	PUSH	LC0
+    59 00000026 6A FF                           	PUSH	-1
+    60 00000028 68 000000A0                     	PUSH	160
+    61 0000002D 68 0000012C                     	PUSH	300
+    62 00000032 50                              	PUSH	EAX
+    63 00000033 E8 [00000000]                   	CALL	_api_openwin
+    64 00000038 6A 00                           	PUSH	0
+    65 0000003A 68 00000099                     	PUSH	153
+    66 0000003F 68 00000125                     	PUSH	293
+    67 00000044 89 85 FFFF4420                  	MOV	DWORD [-48096+EBP],EAX
+    68 0000004A 6A 1A                           	PUSH	26
+    69 0000004C 6A 06                           	PUSH	6
+    70 0000004E 50                              	PUSH	EAX
+    71 0000004F E8 [00000000]                   	CALL	_api_boxfilwin
+    72 00000054 83 C4 2C                        	ADD	ESP,44
+    73 00000057 68 [0000006A]                   	PUSH	LC1
+    74 0000005C 6A 0C                           	PUSH	12
+    75 0000005E 6A 07                           	PUSH	7
+    76 00000060 6A 14                           	PUSH	20
+    77 00000062 6A 14                           	PUSH	20
+    78 00000064 FF B5 FFFF4420                  	PUSH	DWORD [-48096+EBP]
+    79 0000006A E8 [00000000]                   	CALL	_api_putstrwin
+    80 0000006F 83 C4 18                        	ADD	ESP,24
+    81 00000072 FC                              	CLD
+    82 00000073 B9 00000006                     	MOV	ECX,6
+    83 00000078 F3                              	REP
+    84 00000079 A5                              	MOVSD
+    85 0000007A C7 85 FFFF4418 00000028         	MOV	DWORD [-48104+EBP],40
+    86 00000084 C7 85 FFFF441C 00000000         	MOV	DWORD [-48100+EBP],0
+    87 0000008E                                 L29:
+    88 0000008E 8B 85 FFFF441C                  	MOV	EAX,DWORD [-48100+EBP]
+    89 00000094 FF B4 85 FFFF4454               	PUSH	DWORD [-48044+EBP+EAX*4]
+    90 0000009B E8 [00000000]                   	CALL	_api_fopen
+    91 000000A0 59                              	POP	ECX
+    92 000000A1 89 C6                           	MOV	ESI,EAX
+    93 000000A3 85 C0                           	TEST	EAX,EAX
+    94 000000A5 75 6D                           	JNE	L40
+    95 000000A7                                 L4:
+    96 000000A7 FF 85 FFFF441C                  	INC	DWORD [-48100+EBP]
+    97 000000AD 83 BD FFFF441C 05               	CMP	DWORD [-48100+EBP],5
+    98 000000B4 7E D8                           	JLE	L29
+    99 000000B6                                 L3:
+   100 000000B6 83 BD FFFF4418 28               	CMP	DWORD [-48104+EBP],40
+   101 000000BD 74 38                           	JE	L41
+   102 000000BF                                 L30:
+   103 000000BF 68 [00000083]                   	PUSH	LC10
+   104 000000C4 6A 0C                           	PUSH	12
+   105 000000C6 6A 07                           	PUSH	7
+   106 000000C8 68 00000082                     	PUSH	130
+   107 000000CD 6A 14                           	PUSH	20
+   108 000000CF FF B5 FFFF4420                  	PUSH	DWORD [-48096+EBP]
+   109 000000D5 E8 [00000000]                   	CALL	_api_putstrwin
+   110 000000DA 83 C4 18                        	ADD	ESP,24
+   111 000000DD                                 L31:
+   112 000000DD 6A 01                           	PUSH	1
+   113 000000DF E8 [00000000]                   	CALL	_api_getkey
+   114 000000E4 5A                              	POP	EDX
+   115 000000E5 83 F8 0A                        	CMP	EAX,10
+   116 000000E8 75 F3                           	JNE	L31
+   117 000000EA E8 [00000000]                   	CALL	_api_end
+   118 000000EF 8D 65 F4                        	LEA	ESP,DWORD [-12+EBP]
+   119 000000F2 5B                              	POP	EBX
+   120 000000F3 5E                              	POP	ESI
+   121 000000F4 5F                              	POP	EDI
+   122 000000F5 5D                              	POP	EBP
+   123 000000F6 C3                              	RET
+   124 000000F7                                 L41:
+   125 000000F7 68 [00000097]                   	PUSH	LC9
+   126 000000FC 6A 0E                           	PUSH	14
+   127 000000FE 6A 07                           	PUSH	7
+   128 00000100 6A 28                           	PUSH	40
+   129 00000102 6A 14                           	PUSH	20
+   130 00000104 FF B5 FFFF4420                  	PUSH	DWORD [-48096+EBP]
+   131 0000010A E8 [00000000]                   	CALL	_api_putstrwin
+   132 0000010F 83 C4 18                        	ADD	ESP,24
+   133 00000112 EB AB                           	JMP	L30
+   134 00000114                                 L40:
+   135 00000114 6A 00                           	PUSH	0
+   136 00000116 50                              	PUSH	EAX
+   137 00000117 E8 [00000000]                   	CALL	_api_fsize
+   138 0000011C 56                              	PUSH	ESI
+   139 0000011D 89 C3                           	MOV	EBX,EAX
+   140 0000011F 31 F6                           	XOR	ESI,ESI
+   141 00000121 E8 [00000000]                   	CALL	_api_fclose
+   142 00000126 83 C4 0C                        	ADD	ESP,12
+   143 00000129                                 L13:
+   144 00000129 8B 95 FFFF441C                  	MOV	EDX,DWORD [-48100+EBP]
+   145 0000012F 8B 84 95 FFFF4454               	MOV	EAX,DWORD [-48044+EBP+EDX*4]
+   146 00000136 8A 14 06                        	MOV	DL,BYTE [ESI+EAX*1]
+   147 00000139 80 FA 20                        	CMP	DL,32
+   148 0000013C 74 12                           	JE	L8
+   149 0000013E 80 FA 2E                        	CMP	DL,46
+   150 00000141 74 0D                           	JE	L8
+   151 00000143 88 94 35 FFFF4444               	MOV	BYTE [-48060+EBP+ESI*1],DL
+   152 0000014A 46                              	INC	ESI
+   153 0000014B 83 FE 07                        	CMP	ESI,7
+   154 0000014E 7E D9                           	JLE	L13
+   155 00000150                                 L8:
+   156 00000150 C6 84 35 FFFF4444 2E            	MOV	BYTE [-48060+EBP+ESI*1],46
+   157 00000158 31 FF                           	XOR	EDI,EDI
+   158 0000015A 8D 4C 30 01                     	LEA	ECX,DWORD [1+EAX+ESI*1]
+   159 0000015E                                 L18:
+   160 0000015E 8D 45 F4                        	LEA	EAX,DWORD [-12+EBP]
+   161 00000161 8D 14 30                        	LEA	EDX,DWORD [EAX+ESI*1]
+   162 00000164 8A 01                           	MOV	AL,BYTE [ECX]
+   163 00000166 41                              	INC	ECX
+   164 00000167 88 84 17 FFFF4451               	MOV	BYTE [-48047+EDI+EDX*1],AL
+   165 0000016E 47                              	INC	EDI
+   166 0000016F 83 FF 02                        	CMP	EDI,2
+   167 00000172 7E EA                           	JLE	L18
+   168 00000174 8D 85 FFFF4444                  	LEA	EAX,DWORD [-48060+EBP]
+   169 0000017A 50                              	PUSH	EAX
+   170 0000017B 6A 0C                           	PUSH	12
+   171 0000017D 6A 07                           	PUSH	7
+   172 0000017F C6 84 35 FFFF4448 00            	MOV	BYTE [-48056+EBP+ESI*1],0
+   173 00000187 FF B5 FFFF4418                  	PUSH	DWORD [-48104+EBP]
+   174 0000018D 6A 14                           	PUSH	20
+   175 0000018F 31 F6                           	XOR	ESI,ESI
+   176 00000191 FF B5 FFFF4420                  	PUSH	DWORD [-48096+EBP]
+   177 00000197 E8 [00000000]                   	CALL	_api_putstrwin
+   178 0000019C 83 C4 18                        	ADD	ESP,24
+   179 0000019F 85 DB                           	TEST	EBX,EBX
+   180 000001A1 75 54                           	JNE	L19
+   181 000001A3 BE 00000001                     	MOV	ESI,1
+   182 000001A8 C6 85 FFFF4424 30               	MOV	BYTE [-48092+EBP],48
+   183 000001AF                                 L20:
+   184 000001AF 8D 85 FFFF4424                  	LEA	EAX,DWORD [-48092+EBP]
+   185 000001B5 50                              	PUSH	EAX
+   186 000001B6 6A 0C                           	PUSH	12
+   187 000001B8 6A 07                           	PUSH	7
+   188 000001BA C6 84 35 FFFF4424 00            	MOV	BYTE [-48092+EBP+ESI*1],0
+   189 000001C2 FF B5 FFFF4418                  	PUSH	DWORD [-48104+EBP]
+   190 000001C8 68 000000C8                     	PUSH	200
+   191 000001CD FF B5 FFFF4420                  	PUSH	DWORD [-48096+EBP]
+   192 000001D3 E8 [00000000]                   	CALL	_api_putstrwin
+   193 000001D8 83 C4 18                        	ADD	ESP,24
+   194 000001DB 83 85 FFFF4418 10               	ADD	DWORD [-48104+EBP],16
+   195 000001E2 81 BD FFFF4418 0000008C         	CMP	DWORD [-48104+EBP],140
+   196 000001EC 0F 8E FFFFFEB5                  	JLE	L4
+   197 000001F2 E9 FFFFFEBF                     	JMP	L3
+   198 000001F7                                 L19:
+   199 000001F7 B9 000F4240                     	MOV	ECX,1000000
+   200 000001FC                                 L27:
+   201 000001FC 39 CB                           	CMP	EBX,ECX
+   202 000001FE 7D 19                           	JGE	L26
+   203 00000200 83 F9 01                        	CMP	ECX,1
+   204 00000203 74 14                           	JE	L26
+   205 00000205                                 L23:
+   206 00000205 89 C8                           	MOV	EAX,ECX
+   207 00000207 BA 0000000A                     	MOV	EDX,10
+   208 0000020C 89 D7                           	MOV	EDI,EDX
+   209 0000020E 99                              	CDQ
+   210 0000020F F7 FF                           	IDIV	EDI
+   211 00000211 89 C1                           	MOV	ECX,EAX
+   212 00000213 85 C0                           	TEST	EAX,EAX
+   213 00000215 7F E5                           	JG	L27
+   214 00000217 EB 96                           	JMP	L20
+   215 00000219                                 L26:
+   216 00000219 89 D8                           	MOV	EAX,EBX
+   217 0000021B 99                              	CDQ
+   218 0000021C F7 F9                           	IDIV	ECX
+   219 0000021E 89 D3                           	MOV	EBX,EDX
+   220 00000220 8D 40 30                        	LEA	EAX,DWORD [48+EAX]
+   221 00000223 88 84 35 FFFF4424               	MOV	BYTE [-48092+EBP+ESI*1],AL
+   222 0000022A 46                              	INC	ESI
+   223 0000022B EB D8                           	JMP	L23

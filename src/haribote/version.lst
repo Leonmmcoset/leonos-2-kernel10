@@ -1,0 +1,14 @@
+     1 00000000                                 [FORMAT "WCOFF"]
+     2 00000000                                 [INSTRSET "i486p"]
+     3 00000000                                 [OPTIMIZE 1]
+     4 00000000                                 [OPTION 1]
+     5 00000000                                 [BITS 32]
+     6 00000000                                 [FILE "version.c"]
+     7 00000000                                 	GLOBAL	_version
+     8                                          [SECTION .data]
+     9 00000000                                 LC0:
+    10 00000000 42 2D 48 55 2D 32 35 31 32 32   	DB	"B-HU-25122710",0x00
+       0000000A 37 31 30 00 
+    11 0000000E 00 00                           	ALIGNB	4
+    12 00000010                                 _version:
+    13 00000010 [00000000]                      	DD	LC0

@@ -1,0 +1,48 @@
+text size :    749(0x002ED)
+data size :    167(0x000A7)
+bss  size :      0(0x00000)
+
+0x00000024 : (.text)
+0x00000024 : _HariMain
+0x00000251 : _api_end
+0x00000251 : (.text)
+0x00000258 : _api_openwin
+0x00000258 : (.text)
+0x0000027A : _api_putstrwin
+0x0000027A : (.text)
+0x000002A2 : _api_boxfilwin
+0x000002A2 : (.text)
+0x000002CA : _api_getkey
+0x000002CA : (.text)
+0x000002D6 : _api_fopen
+0x000002D6 : (.text)
+0x000002E4 : _api_fclose
+0x000002E4 : (.text)
+0x000002F0 : _api_fsize
+0x000002F0 : (.text)
+0x00000300 : __alloca
+0x00000300 : (.text)
+0x00000308 : (.text)
+0x00000308 : _HariStartup
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00000000 : (.data)
+0x00002000 : (.data)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
+0x00000000 : (.bss)
